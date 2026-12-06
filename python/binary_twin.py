@@ -1,18 +1,8 @@
-print ('''
-00 - 0000
-01 - 0001
-02 - 0010
-03 - 0011
-04 - 0100
-05 - 0101
-06 - 0110
-07 - 0111
-08 - 1000
-09 - 1001
-10 - 1010
-11 - 1011
-12 - 1100
-13 - 1101
-14 - 1110
-15 - 1111
-''')
+for n in range(16):
+    bits = ""
+    while n > 0:                     # run while something is left to pack
+        remainder = n % 2            # the leftover sweet: 0 or 1
+        bits = str(remainder) + bits # new digit goes in FRONT
+        n = n // 2                   # the packets become the new pile
+    print(bits)
+print('')
